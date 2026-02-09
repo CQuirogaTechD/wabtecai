@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Wabtec-inspired Design System
+   Deep corporate blues, neutral grays, clean industrial aesthetic
+   All colors in HSL format
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core palette - Wabtec inspired deep blues and neutrals */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Primary: Wabtec deep blue */
+    --primary: 220 100% 27%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Lighter blue accent */
+    --secondary: 210 30% 95%;
+    --secondary-foreground: 220 100% 27%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 15% 45%;
+
+    /* Accent: Subtle blue tint */
+    --accent: 210 40% 94%;
+    --accent-foreground: 220 100% 27%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 220 100% 27%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar tokens */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 215 25% 25%;
+    --sidebar-primary: 220 100% 27%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 30% 95%;
+    --sidebar-accent-foreground: 220 100% 27%;
+    --sidebar-border: 214 20% 90%;
+    --sidebar-ring: 220 100% 27%;
+
+    /* Custom: Login page specific */
+    --login-gradient-start: 220 100% 27%;
+    --login-gradient-end: 215 80% 20%;
+    --subtle-pattern: 210 20% 94%;
+  }
+
+  .dark {
+    --background: 215 25% 10%;
+    --foreground: 210 20% 98%;
+
+    --card: 215 25% 12%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 215 25% 12%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 210 100% 60%;
+    --primary-foreground: 215 25% 10%;
+
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 215 25% 18%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 215 25% 18%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 210 100% 60%;
+
+    --sidebar-background: 215 25% 10%;
+    --sidebar-foreground: 210 15% 80%;
+    --sidebar-primary: 210 100% 60%;
+    --sidebar-primary-foreground: 215 25% 10%;
+    --sidebar-accent: 215 25% 18%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 215 25% 20%;
+    --sidebar-ring: 210 100% 60%;
+
+    --login-gradient-start: 215 80% 20%;
+    --login-gradient-end: 220 100% 15%;
+    --subtle-pattern: 215 25% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  /* Subtle geometric pattern background */
+  .login-background {
+    background-color: hsl(var(--background));
+    background-image: 
+      linear-gradient(30deg, hsl(var(--subtle-pattern)) 12%, transparent 12.5%, transparent 87%, hsl(var(--subtle-pattern)) 87.5%, hsl(var(--subtle-pattern))),
+      linear-gradient(150deg, hsl(var(--subtle-pattern)) 12%, transparent 12.5%, transparent 87%, hsl(var(--subtle-pattern)) 87.5%, hsl(var(--subtle-pattern))),
+      linear-gradient(30deg, hsl(var(--subtle-pattern)) 12%, transparent 12.5%, transparent 87%, hsl(var(--subtle-pattern)) 87.5%, hsl(var(--subtle-pattern))),
+      linear-gradient(150deg, hsl(var(--subtle-pattern)) 12%, transparent 12.5%, transparent 87%, hsl(var(--subtle-pattern)) 87.5%, hsl(var(--subtle-pattern))),
+      linear-gradient(60deg, hsl(var(--subtle-pattern) / 0.5) 25%, transparent 25.5%, transparent 75%, hsl(var(--subtle-pattern) / 0.5) 75%, hsl(var(--subtle-pattern) / 0.5)),
+      linear-gradient(60deg, hsl(var(--subtle-pattern) / 0.5) 25%, transparent 25.5%, transparent 75%, hsl(var(--subtle-pattern) / 0.5) 75%, hsl(var(--subtle-pattern) / 0.5));
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+  }
+
+  /* Login card shadow */
+  .login-card {
+    @apply bg-card rounded-lg;
+    box-shadow: 
+      0 4px 6px -1px hsl(var(--foreground) / 0.05),
+      0 10px 25px -5px hsl(var(--foreground) / 0.1),
+      0 0 0 1px hsl(var(--border));
+  }
+
+  /* Brand lockup styling */
+  .brand-lockup {
+    @apply flex items-center gap-2;
+  }
+
+  .brand-icon {
+    @apply w-10 h-10 rounded-lg flex items-center justify-center;
+    background: linear-gradient(135deg, hsl(var(--login-gradient-start)), hsl(var(--login-gradient-end)));
+  }
+
+  .brand-text {
+    @apply text-xl font-bold tracking-tight text-foreground;
+  }
+}
